@@ -5,10 +5,17 @@ import WeatherCard from "./WeatherCard"
 import Weatherday from "./WeatherDays"
 // import WeekStack from "./weekStak"
 import WeatherApi from "../servises/weatherApi";
+import GeocodingApi from "../servises/geocodingApi"
 
 export default function WeatherApp() {
 
     const [weatherData, setWeatherData] = useState(null)
+    const [loading, setLoading] = useState(false)
+    const [error, setError] = useState('')
+
+
+    
+
     useEffect(() => {
         WeatherApi(38.8951, -77.0364).then((data) => {
             setWeatherData(data);
@@ -44,6 +51,7 @@ export default function WeatherApp() {
 
             <Nav />
             <SearchBar />
+            {/* <SearchBar onSearch={searchCity} /> */}
             <div className='boxs '>
                 <div className='days'>ToDay :</div>
                 <div className="Temperature box">

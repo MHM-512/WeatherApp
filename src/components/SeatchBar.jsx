@@ -1,11 +1,29 @@
 import { useState } from "react"
+import GeocodingApi from "../servises/geocodingApi";
+import WeatherApi from "../servises/weatherApi";
 
 export default function SearchBar() {
     const [inputValue, setinputValue] = useState('')
     const [text, setText] = useState('')
-    const clickHandler = () => {
-        setText(inputValue)
-        setinputValue('')
+
+    const clickHandler = async () => {
+        const data = await GeocodingApi(inputValue)
+        console.log('data geocooding:', data);
+
+        const latitude = data.results.latitude;
+        const longitude = data.results.longitude;
+        const test = data.generationtime_ms ;
+        const test2 = data.results;
+        console.log(test);
+        console.log(test2);
+        
+        
+
+        console.log(latitude);
+        console.log(longitude);
+
+
+        // WeatherApi(data)
     }
 
     return (
